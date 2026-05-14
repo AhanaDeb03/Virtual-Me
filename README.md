@@ -6,7 +6,7 @@ Virtual Ahana is an interactive, AI-powered chatbot designed as a digital repres
 
 - **AI-Powered Conversations**: Integrates with Groq (Llama 3), Hugging Face, and OpenAI for intelligent, context-aware responses.
 - **Voice Synthesis**: Built-in text-to-speech with a customized female voice selection for a more natural interaction.
-- **Persistent Memory**: Remembers facts learned during conversations using a persistent storage system (ideal for Render deployment).
+- **Session Memory**: Remembers facts learned during conversations within a session. (Note: On free-tier deployments like Render, memory resets when the server sleeps).
 - **Responsive UI**: A modern, clean chat interface with quick-action buttons and mood indicators.
 - **Persona-Driven**: Specifically tuned to represent Ahana's identity, including her love for Kolkata, technology, and her cat, Tao.
 
@@ -53,12 +53,13 @@ Virtual Ahana is an interactive, AI-powered chatbot designed as a digital repres
 
 ## 🌐 Deployment
 
-### Render (Recommended for Memory Persistence)
-This project is pre-configured with `render.yaml` to support persistent disk storage for the chatbot's memory.
-
-1. Connect your GitHub repository to Render.
-2. Render will automatically detect the configuration and set up the web service and persistent disk.
-3. Add your environment variables in the Render dashboard.
+### Render (Free Tier)
+1. Connect your GitHub repository to [Render](https://render.com/).
+2. Create a **New Web Service**.
+3. Select the **Free Plan**.
+4. Set the **Build Command** to `npm install` and **Start Command** to `npm start`.
+5. Add your `GROQ_API_KEY` in the **Environment** variables section.
+6. Click **Deploy Web Service**.
 
 ## 📄 License
 
