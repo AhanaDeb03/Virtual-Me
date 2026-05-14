@@ -14,7 +14,7 @@ dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 // Load Ahana's bio for context injection
 const bioPath = path.join(__dirname, 'bio.txt');
-const memoryPath = process.env.MEMORY_PATH || path.join(__dirname, 'memories.txt');
+const memoryPath = path.join(__dirname, 'memories.txt');
 
 let ahanaBio = '';
 let learnedMemories = '';

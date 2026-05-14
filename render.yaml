@@ -12,9 +12,3 @@ services:
         sync: false
       - key: NODE_ENV
         value: production
-      - key: MEMORY_PATH
-        value: /data/memories.txt
-    disk:
-      name: memory-storage
-      mountPath: /data
-      sizeGB: 1
