@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Ahana</title>
+    <link rel="shortcut icon" href="me.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('background.jpg'); /* Path to your background image */
+            background-size: cover; /* Cover the entire background */
+            background-position: center; /* Center the background image */
+        
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .chat-window {
+            background-color: white;
+            background-image: url('chatbg.png');
+            background-size: 180%; /* Zoom in to crop the edges */
+            background-position: center; /* Focus on the middle Bitmoji */
+            background-repeat: no-repeat;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .chat-header {
+            background-color: #c44ec8;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 3px solid white;
+        }
+        .chat-body {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5); /* Semi-transparent overlay to keep text readable */
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            position: relative;
+        }
+        .user-message {
+            background-color: #dcbcde;
+            margin-left: auto;
+            border-bottom-right-radius: 0;
+        }
+        .ai-message {
+            background-color: #f0e6ff;
+            margin-right: auto;
+            border-bottom-left-radius: 0;
+        }
+        .input-area {
+            display: flex;
+            padding: 15px;
+            background-color: #faeafb;
+
+        }
+        #user-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+        button {
+            margin-left: 10px;
+            padding: 12px 20px;
+            background-color: #c44ec8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #943c9a;
+        }
+        .feature-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .feature-button {
+            padding: 12px 20px;
+            background-color: #c44ec8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+        }
+        .feature-button:hover {
+            background-color: #943c9a;
+        }
+        #mood-indicator {
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chat-window">
+            <div class="chat-header">
+                <img src="dp.png" alt="Ahana's Photo">
+                <h2>Virtual Ahana</h2>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="content"></div> <!-- For app.js transcript -->
+                <!-- Messages will be dynamically added here -->
+            </div>
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Ask me anything...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                <button class="talk"><i class="fas fa-microphone"></i></button>
+            </div>
+        </div>
+        <div class="feature-buttons">
+            <button class="feature-button" onclick="askAboutInterests()"><i class="fas fa-heart"></i> My Interests</button>
+            <button class="feature-button" onclick="askAboutExperience()"><i class="fas fa-briefcase"></i> My Experience</button>
+            <button class="feature-button" onclick="askForAdvice()"><i class="fas fa-comment-dots"></i> Ask for Advice</button>
+            <button class="feature-button" onclick="askAboutPersonality()"><i class="fas fa-user"></i> My Personality</button>
+            <button class="feature-button" onclick="askAboutGoals()"><i class="fas fa-bullseye"></i> My Goals</button>
+            <button class="feature-button" onclick="tellJoke()"><i class="fas fa-laugh"></i> Tell a Joke</button>
+        </div>
+        <div id="mood-indicator"></div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        const personalResponses = {
+
+         interests: [
+        "Artificial intelligence and machine learning captivate me because of their potential to revolutionize technology and solve complex problems.",
+        "Photography fascinates me as it offers a unique way to capture and appreciate the beauty of the world around us.",
+        "I enjoy reading science fiction because it expands my imagination and often inspires real-world technological advancements."
+     ],
+         experience: [
+        "I have experience in HTML, CSS, JavaScript, and ReactJS. One of my proudest achievements is working on a sign language recognition model that identifies gestures in movement. This project is particularly exciting as it has the potential to make a significant impact.",
+        "I've worked on AI projects, including a gesture recognition model. This has provided me with a deep understanding of machine learning algorithms and their applications.",
+        "My background in computer science has given me unique insights into problem-solving. I often find myself applying algorithmic thinking to real-world issues, not just coding problems.",
+        "Participating in hackathons has honed my skills in developing practical solutions under time constraints. It's also a great way to collaborate and learn from others."
+     ],
+         advice: [
+        "Based on my experience, I'd suggest always staying curious and open to learning. Technology evolves rapidly, and the ability to adapt is crucial in this field.",
+        "One thing I've learned is the importance of clear communication, especially in team projects. It's not just about writing good code, but also about explaining your ideas effectively.",
+        "If you're facing challenges in debugging complex systems, try rubber duck debugging. Explaining your code line by line, even to an inanimate object, can help you spot issues you might have overlooked.",
+        "Don't be afraid to ask questions or seek help. Even experienced developers encounter problems they can't solve alone. The tech community is generally very supportive and collaborative."
+     ],
+         personality: [
+        "I'd describe myself as curious and analytical. I love diving deep into problems and understanding how things work at a fundamental level.",
+        "I'm an introvert, but I really enjoy meaningful one-on-one conversations about technology, science, or philosophy.",
+        "Creativity is important to me, both in my coding work and my hobbies. I believe in thinking outside the box and finding innovative solutions.",
+        "I have a dry sense of humor and enjoy witty wordplay. You might catch me making terrible puns now and then!"
+     ],
+         goals: [
+        "One of my main goals is to contribute to the development of ethical AI systems that can positively impact society.",
+        "I'm working towards becoming an expert in quantum computing. It's a field that I believe will revolutionize technology in the coming decades.",
+        "On a personal level, I'm aiming to achieve a better work-life balance. I'm learning to meditate and practicing mindfulness to help with this.",
+        "I have a goal to write a book about the intersection of technology and philosophy. I find the ethical implications of emerging tech fascinating."
+     ],
+         jokes: [
+        "Why do programmers prefer dark mode? Because light attracts bugs!",
+        "Why was the math book sad? Because it had too many problems.",
+        "I'd tell you a UDP joke, but you might not get it.",
+        "Why did the developer go broke? Because he used up all his cache!"
+    ]
+};
+
+
+        let mood = "neutral";
+        const moodEmojis = {
+            happy: "😊",
+            excited: "😃",
+            thoughtful: "🤔",
+            neutral: "😐",
+            amused: "😄"
+        };
+
+        function sendMessage() {
+            stopSpeech();
+            const input = document.getElementById('user-input');
+            const message = input.value.trim();
+            if (message) {
+                addMessageToChat('user', message);
+                respondToMessage(message);
+                input.value = '';
+            }
+        }
+
+        function addMessageToChat(sender, message) {
+            const chatBody = document.getElementById('chat-body');
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender === 'user' ? 'user-message' : 'ai-message');
+            messageElement.textContent = message;
+            chatBody.appendChild(messageElement);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function respondToMessage(message) {
+            const lowMessage = message.toLowerCase();
+            let response;
+            if (lowMessage.includes("hello") || lowMessage.includes("hi")) {
+                response = "Hello! It's great to meet you. I'm Virtual Ahana, a digital representation of the real Ahana. Lets chat!!";
+                updateMood("happy");
+                addMessageToChat('ai', response);
+                speak(response);
+            } else if (lowMessage.includes("how are you")) {
+                response = "I'm doing well, thank you for asking! As a virtual assistant, I'm always ready to chat and help out. How about you?";
+                updateMood("happy");
+                addMessageToChat('ai', response);
+                speak(response);
+            } else if (lowMessage.includes("project") || lowMessage.includes("work")) {
+                response = "I'd be happy to discuss projects or work! In my experience, clear communication and thorough planning are key to successful projects. Is there a specific aspect you'd like to know more about?";
+                updateMood("excited");
+                addMessageToChat('ai', response);
+                speak(response);
+            } else if (lowMessage.includes("hobby") || lowMessage.includes("interest")) {
+                response = "I love talking about hobbies! Some of my interests include playing guitar, photography, and reading sci-fi. Do you share any of these interests?";
+                updateMood("excited");
+                addMessageToChat('ai', response);
+                speak(response);
+            } else if (lowMessage.includes("advice")) {
+                response = personalResponses.advice[Math.floor(Math.random() * personalResponses.advice.length)];
+                updateMood("thoughtful");
+                addMessageToChat('ai', response);
+                speak(response);
+            } else if (lowMessage.includes("joke")) {
+                tellJoke();
+            } else {
+                // If not a predefined response, use the API from app.js if available
+                if (typeof takeCommand === 'function') {
+                    takeCommand(message);
+                } else {
+                    response = "That's an interesting point! As Ahana, I would approach this by analyzing the problem systematically and considering multiple perspectives. Could you provide more context so I can give a more detailed response?";
+                    updateMood("neutral");
+                    addMessageToChat('ai', response);
+                    speak(response);
+                }
+            }
+        }
+
+        function startVoiceInput() {
+            addMessageToChat('ai', "I'm sorry, voice input is not available in this demo version of me. But feel free to type your questions!");
+            updateMood("neutral");
+        }
+
+        function askAboutInterests() {
+            stopSpeech();
+            addMessageToChat('user', "What are your interests?");
+            const response = personalResponses.interests[Math.floor(Math.random() * personalResponses.interests.length)];
+            addMessageToChat('ai', response);
+            updateMood("excited");
+            speak(response);
+        }
+
+        function askAboutExperience() {
+            stopSpeech();
+            addMessageToChat('user', "Tell me about your experience.");
+            const response = personalResponses.experience[Math.floor(Math.random() * personalResponses.experience.length)];
+            addMessageToChat('ai', response);
+            updateMood("thoughtful");
+            speak(response);
+        }
+
+        function askForAdvice() {
+            stopSpeech();
+            addMessageToChat('user', "Can you give me some advice?");
+            const response = personalResponses.advice[Math.floor(Math.random() * personalResponses.advice.length)];
+            addMessageToChat('ai', response);
+            updateMood("thoughtful");
+            speak(response);
+        }
+
+        function askAboutPersonality() {
+            stopSpeech();
+            addMessageToChat('user', "What is your personality like?");
+            const response = personalResponses.personality[Math.floor(Math.random() * personalResponses.personality.length)];
+            addMessageToChat('ai', response);
+            updateMood("happy");
+            speak(response);
+        }
+
+        function askAboutGoals() {
+            stopSpeech();
+            addMessageToChat('user', "What are your goals?");
+            const response = personalResponses.goals[Math.floor(Math.random() * personalResponses.goals.length)];
+            addMessageToChat('ai', response);
+            updateMood("excited");
+            speak(response);
+        }
+
+        function tellJoke() {
+            stopSpeech();
+            addMessageToChat('user', "Tell me a joke!");
+            const joke = personalResponses.jokes[Math.floor(Math.random() * personalResponses.jokes.length)];
+            addMessageToChat('ai', joke);
+            updateMood("amused");
+            speak(joke);
+        }
+
+        function updateMood(newMood) {
+            mood = newMood;
+            document.getElementById('mood-indicator').textContent = `Ahana's current mood: ${moodEmojis[mood]}`;
+        }
+
+        // Initialize with a greeting
+        window.addEventListener('load', function() {
+            const greeting = "Hello! I'm Virtual Ahana. Feel free to ask me anything about my interests, experiences, or if you need any advice. I'm here to chat!";
+            addMessageToChat('ai', greeting);
+            updateMood("happy");
+            speak(greeting);
+        });
+    </script>
+</body>
+</html>
