@@ -122,7 +122,7 @@ btn.addEventListener('click', () => {
 });
 
 async function takeCommand(message) {
-    const apiUrl = '/api/chatbot'; // Use relative path for the server
+    const apiUrl = 'https://virtual-me-backend-57ea.onrender.com/api/chatbot'; // Production backend URL
 
     try {
         const response = await fetch(apiUrl, {
